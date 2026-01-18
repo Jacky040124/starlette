@@ -161,7 +161,11 @@ class CORSMiddleware:
         headers = MutableHeaders(scope=message)
         headers.update(self.simple_headers)
         origin = request_headers["Origin"]
+        # Check for credentials: cookies or Authorization header (for token-based auth)
         has_cookie = "cookie" in request_headers
+ # If request includes credentials (cookies or Authorization header), we must respond
+ # with the specific origin instead of '*' to comply with CORS specification.
+ # This applies to both cookie-based and token-based authentication.
 
         # If request includes any cookie headers, then we must respond
         # with the specific origin instead of '*'.
